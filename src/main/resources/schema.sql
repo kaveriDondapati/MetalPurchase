@@ -1,0 +1,48 @@
+CREATE TABLE IF NOT EXISTS app_users (
+    username VARCHAR(50) PRIMARY KEY,
+    email VARCHAR(254),
+    phone_number VARCHAR(30),
+    password VARCHAR(255) NOT NULL,
+    enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    role VARCHAR(50) NOT NULL DEFAULT 'ROLE_USER'
+);
+
+ALTER TABLE app_users ADD COLUMN IF NOT EXISTS email VARCHAR(254);
+ALTER TABLE app_users ADD COLUMN IF NOT EXISTS phone_number VARCHAR(30);
+ALTER TABLE app_users ADD COLUMN IF NOT EXISTS enabled BOOLEAN NOT NULL DEFAULT TRUE;
+ALTER TABLE app_users ALTER COLUMN enabled SET DEFAULT TRUE;
+ALTER TABLE app_users ADD COLUMN IF NOT EXISTS role VARCHAR(50) NOT NULL DEFAULT 'ROLE_USER';
+ALTER TABLE app_users ALTER COLUMN role SET DEFAULT 'ROLE_USER';
+
+CREATE UNIQUE INDEX IF NOT EXISTS uq_app_users_username ON app_users (username);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_app_users_email ON app_users (email);
+
+ALTER TABLE IF EXISTS cart_items
+    ADD COLUMN IF NOT EXISTS product_type VARCHAR(20);
+UPDATE cart_items
+SET product_type = 'JEWELLERY'
+WHERE product_type IS NULL;
+ALTER TABLE IF EXISTS cart_items
+    ALTER COLUMN product_type SET DEFAULT 'JEWELLERY';
+ALTER TABLE IF EXISTS cart_items
+    ALTER COLUMN product_type SET NOT NULL;
+
+ALTER TABLE IF EXISTS order_items
+    ADD COLUMN IF NOT EXISTS product_type VARCHAR(20);
+UPDATE order_items
+SET product_type = 'JEWELLERY'
+WHERE product_type IS NULL;
+ALTER TABLE IF EXISTS order_items
+    ALTER COLUMN product_type SET DEFAULT 'JEWELLERY';
+ALTER TABLE IF EXISTS order_items
+    ALTER COLUMN product_type SET NOT NULL;
+
+ALTER TABLE IF EXISTS purchase_quotes
+    ADD COLUMN IF NOT EXISTS product_type VARCHAR(20);
+UPDATE purchase_quotes
+SET product_type = 'JEWELLERY'
+WHERE product_type IS NULL;
+ALTER TABLE IF EXISTS purchase_quotes
+    ALTER COLUMN product_type SET DEFAULT 'JEWELLERY';
+ALTER TABLE IF EXISTS purchase_quotes
+    ALTER COLUMN product_type SET NOT NULL;
